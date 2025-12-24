@@ -80,7 +80,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>由于我们的 frp 进程管理统一使用 <code>systemd</code>，网络每天会中断两次，依赖其自动重启等功能，在使用 <code>python</code> 实现的 <code>MUAFrpDaemon</code> 时出现了诸多问题，且不好统一管理，故写了一个 <code>systemd</code> 的实现。</p>
 <h2>通用 systemd 配置</h2>
 <p>创建 <code>/etc/systemd/system/frpc@.service</code> 文件，内容如下：</p>
-<pre><code class="language-ini">[Unit]
+<pre lang="ini"><code>[Unit]
 Description=Frpc Service: %I
 After=network.target
 
@@ -100,7 +100,7 @@ WantedBy=multi-user.target
 <p><strong>注意</strong>：<code>%I</code> 是 <code>example.toml</code> 转义后的字符串，可能和原始输入不同导致错误。</p>
 <h2>MUAFrp 同步脚本</h2>
 <p>有了以上通用的 <code>systemd</code> 配置，就可以创建一个同步脚本来定时抓取 <code>MUAFrp</code> 的配置并启动、调整、终止 <code>frpc</code> 进程。</p>
-<pre><code class="language-bash">#!/usr/bin/env bash
+<pre lang="bash"><code>#!/usr/bin/env bash
 # 依赖：bash、curl、jq、systemd
 
 ########################
@@ -294,7 +294,7 @@ now=&quot;$(date '+%Y-%m-%d %H:%M:%S')&quot;
 } &gt;&gt; &quot;$LOG_FILE&quot;
 </code></pre>
 <p>再使用 <code>crontab</code> 定时执行该脚本：</p>
-<pre><code class="language-bash">30 * * * * /opt/frp/frpc/muafrp-sync.sh
+<pre lang="bash"><code>30 * * * * /opt/frp/frpc/muafrp-sync.sh
 </code></pre>
 </div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
