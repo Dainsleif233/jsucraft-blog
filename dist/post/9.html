@@ -80,7 +80,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>本文以 CMCC-EDU 为例，实现自动认证。其他使用 web 认证的网络可以参考。</p>
 <p>不想看原理解析，直接跳转到<a href="#%E5%BA%94%E7%94%A8%EF%BC%88%E6%8A%84%E4%BD%9C%E4%B8%9A%EF%BC%89">抄作业</a></p>
 <h3>抓包</h3>
-<p>连接网络，进入认证页面 http://192.168.253.6/</p>
+<p>连接网络，进入认证页面 <a href="http://192.168.253.6/">http://192.168.253.6/</a></p>
 <p>打开dev-tools，监听网络连接，输入账号密码认证</p>
 <p>查看第一条连接，得到以下信息</p>
 <p><img src="https://pic.imgdb.cn/item/67495627d0e0a243d4dac073.png" alt="alt text" /></p>
@@ -112,13 +112,13 @@ wlan_ac_ip=AC的ip地址（根据规律为host-1）
 wlan_user_ip=本机ip地址
 </code></pre>
 <p>最简的curl命令如下</p>
-<pre><code class="language-shell">curl &quot;http://${host}:801/eportal/?c=Portal&amp;a=login&amp;callback=dr1003&amp;login_method=1&amp;wlan_ac_ip=${host-1}&amp;user_account=,0,${学号}@cmcc&amp;user_password=${密码}&amp;wlan_user_ip=${ip地址}&quot;
+<pre lang="shell"><code>curl &quot;http://${host}:801/eportal/?c=Portal&amp;a=login&amp;callback=dr1003&amp;login_method=1&amp;wlan_ac_ip=${host-1}&amp;user_account=,0,${学号}@cmcc&amp;user_password=${密码}&amp;wlan_user_ip=${ip地址}&quot;
 </code></pre>
 <p>并且最终获得授权的设备 ip 为 curl 命令中 wlan_user_ip 参数的 ip，与发包 ip无关</p>
 <h3>应用（抄作业）</h3>
 <p>至此，便可以配合 ping 命令检测网络，ip 命令获取 ip，来实现自动认证</p>
 <p>完整代码</p>
-<pre><code class="language-bash">#!/bin/sh
+<pre lang="bash"><code>#!/bin/sh
 # 检测网络
 check() {
     if ping -c 1 -W 5 8.8.8.8 &gt; /dev/null 2&gt;&amp;1;
@@ -151,7 +151,7 @@ if ! check; then
 fi
 </code></pre>
 <p>利用cron实现自动执行</p>
-<pre><code class="language-bash">#7:00到22:59每分钟执行一次
+<pre lang="bash"><code>#7:00到22:59每分钟执行一次
 * 7-22 * * * /path/to/auth-cmcc.sh
 </code></pre>
 </div>
