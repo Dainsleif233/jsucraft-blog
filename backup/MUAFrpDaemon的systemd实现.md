@@ -70,6 +70,21 @@ LOG_FILE="/opt/frp/frpc/muafrp-log.txt"
 
 set -u
 
+# 解析参数
+CLEAN=false
+while getopts "c" opt; do
+  case $opt in
+    c)
+      CLEAN=true
+      ;;
+    *)
+      echo "用法: $0 [-c]" >&2
+      echo "  -c: 清理配置目录并同步" >&2
+      exit 1
+      ;;
+  esac
+done
+
 command -v jq >/dev/null 2>&1 || {
   echo "jq 未安装，请先安装 jq。" >&2
   exit 1
@@ -81,6 +96,16 @@ command -v curl >/dev/null 2>&1 || {
 
 mkdir -p "$TMP_DIR"
 mkdir -p "$TARGET_DIR"
+
+# 清理模式，先停止所有服务并清空配置目录
+if [ "$CLEAN" = true ]; then
+  for target_file in "$TARGET_DIR"/*; do
+    [ -f "$target_file" ] || continue
+    base_name=$(basename "$target_file")
+    systemctl stop "frpc@$(systemd-escape "mua/$base_name")" 2>/dev/null || true
+  done
+  rm -f "$TARGET_DIR"/* 2>/dev/null || true
+fi
 
 # 清理临时目录
 rm -f "$TMP_DIR"/* 2>/dev/null || true
@@ -227,8 +252,9 @@ now="$(date '+%Y-%m-%d %H:%M:%S')"
 } >> "$LOG_FILE"
 ```
 
-再使用 `crontab` 定时执行该脚本：
+再使用 `crontab` 定时执行该脚本和开机自启：
 
 ```bash
 30 * * * * /opt/frp/frpc/muafrp-sync.sh
+@reboot /opt/frp/frpc/muafrp-sync.sh -c
 ```
