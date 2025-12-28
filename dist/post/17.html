@@ -146,6 +146,21 @@ LOG_FILE=<span class="pl-s"><span class="pl-pds">"</span>/opt/frp/frpc/muafrp-lo
 
 <span class="pl-c1">set</span> -u
 
+<span class="pl-c"><span class="pl-c">#</span> 解析参数</span>
+CLEAN=false
+<span class="pl-k">while</span> <span class="pl-c1">getopts</span> <span class="pl-s"><span class="pl-pds">"</span>c<span class="pl-pds">"</span></span> opt<span class="pl-k">;</span> <span class="pl-k">do</span>
+  <span class="pl-k">case</span> <span class="pl-smi">$opt</span> <span class="pl-k">in</span>
+    c)
+      CLEAN=true
+      ;;
+    <span class="pl-k">*</span>)
+      <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>用法: <span class="pl-smi">$0</span> [-c]<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&amp;2</span>
+      <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>  -c: 清理配置目录并同步<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&amp;2</span>
+      <span class="pl-c1">exit</span> 1
+      ;;
+  <span class="pl-k">esac</span>
+<span class="pl-k">done</span>
+
 <span class="pl-c1">command</span> -v jq <span class="pl-k">&gt;</span>/dev/null <span class="pl-k">2&gt;&amp;1</span> <span class="pl-k">||</span> {
   <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>jq 未安装，请先安装 jq。<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&amp;2</span>
   <span class="pl-c1">exit</span> 1
@@ -157,6 +172,16 @@ LOG_FILE=<span class="pl-s"><span class="pl-pds">"</span>/opt/frp/frpc/muafrp-lo
 
 mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TMP_DIR</span><span class="pl-pds">"</span></span>
 mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TARGET_DIR</span><span class="pl-pds">"</span></span>
+
+<span class="pl-c"><span class="pl-c">#</span> 清理模式，先停止所有服务并清空配置目录</span>
+<span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$CLEAN</span><span class="pl-pds">"</span></span> <span class="pl-k">=</span> <span class="pl-c1">true</span> ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+  <span class="pl-k">for</span> <span class="pl-smi">target_file</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TARGET_DIR</span><span class="pl-pds">"</span></span>/<span class="pl-k">*</span><span class="pl-k">;</span> <span class="pl-k">do</span>
+    [ <span class="pl-k">-f</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$target_file</span><span class="pl-pds">"</span></span> ] <span class="pl-k">||</span> <span class="pl-k">continue</span>
+    base_name=<span class="pl-s"><span class="pl-pds">$(</span>basename <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$target_file</span><span class="pl-pds">"</span></span><span class="pl-pds">)</span></span>
+    systemctl stop <span class="pl-s"><span class="pl-pds">"</span>frpc@<span class="pl-s"><span class="pl-pds">$(</span>systemd-escape <span class="pl-s"><span class="pl-pds">"</span>mua/<span class="pl-smi">$base_name</span><span class="pl-pds">"</span></span><span class="pl-pds">)</span></span><span class="pl-pds">"</span></span> <span class="pl-k">2&gt;</span>/dev/null <span class="pl-k">||</span> <span class="pl-c1">true</span>
+  <span class="pl-k">done</span>
+  rm -f <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TARGET_DIR</span><span class="pl-pds">"</span></span>/<span class="pl-k">*</span> <span class="pl-k">2&gt;</span>/dev/null <span class="pl-k">||</span> <span class="pl-c1">true</span>
+<span class="pl-k">fi</span>
 
 <span class="pl-c"><span class="pl-c">#</span> 清理临时目录</span>
 rm -f <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TMP_DIR</span><span class="pl-pds">"</span></span>/<span class="pl-k">*</span> <span class="pl-k">2&gt;</span>/dev/null <span class="pl-k">||</span> <span class="pl-c1">true</span>
@@ -301,8 +326,9 @@ now=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span cla
     <span class="pl-c1">echo</span>
   <span class="pl-k">fi</span>
 } <span class="pl-k">&gt;&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$LOG_FILE</span><span class="pl-pds">"</span></span></pre></div>
-<p>再使用 <code class="notranslate">crontab</code> 定时执行该脚本：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">30 <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> /opt/frp/frpc/muafrp-sync.sh</pre></div></div>
+<p>再使用 <code class="notranslate">crontab</code> 定时执行该脚本和开机自启：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">30 <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> /opt/frp/frpc/muafrp-sync.sh
+@reboot /opt/frp/frpc/muafrp-sync.sh -c</pre></div></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
 </div>
