@@ -225,31 +225,33 @@ done
 # 写日志
 ########################################
 
-now="$(date '+%Y-%m-%d %H:%M:%S')"
-{
-  echo "[$now]"
-  if [ "${#ADDED_IDS[@]}" -gt 0 ]; then
-    printf '%s' '++'
-    for id in "${ADDED_IDS[@]}"; do
-      printf ' %s' "$id"
-    done
-    echo
-  fi
-  if [ "${#UPDATED_IDS[@]}" -gt 0 ]; then
-    printf '%s' '**'
-    for id in "${UPDATED_IDS[@]}"; do
-      printf ' %s' "$id"
-    done
-    echo
-  fi
-  if [ "${#DELETED_IDS[@]}" -gt 0 ]; then
-    printf '%s' '--'
-    for id in "${DELETED_IDS[@]}"; do
-      printf ' %s' "$id"
-    done
-    echo
-  fi
-} >> "$LOG_FILE"
+if [ "${#ADDED_IDS[@]}" -gt 0 ] || [ "${#UPDATED_IDS[@]}" -gt 0 ] || [ "${#DELETED_IDS[@]}" -gt 0 ]; then
+  now="$(date '+%Y-%m-%d %H:%M:%S')"
+  {
+    echo "[$now]"
+    if [ "${#ADDED_IDS[@]}" -gt 0 ]; then
+      printf '%s' '++'
+      for id in "${ADDED_IDS[@]}"; do
+        printf ' %s' "$id"
+      done
+      echo
+    fi
+    if [ "${#UPDATED_IDS[@]}" -gt 0 ]; then
+      printf '%s' '**'
+      for id in "${UPDATED_IDS[@]}"; do
+        printf ' %s' "$id"
+      done
+      echo
+    fi
+    if [ "${#DELETED_IDS[@]}" -gt 0 ]; then
+      printf '%s' '--'
+      for id in "${DELETED_IDS[@]}"; do
+        printf ' %s' "$id"
+      done
+      echo
+    fi
+  } >> "$LOG_FILE"
+fi
 ```
 
 再使用 `crontab` 定时执行该脚本和开机自启：

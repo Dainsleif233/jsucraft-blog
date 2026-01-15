@@ -301,31 +301,33 @@ DELETED_IDS=()
 <span class="pl-c"><span class="pl-c">#</span> 写日志</span>
 <span class="pl-c"><span class="pl-c">#</span>#######################################</span>
 
-now=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>date <span class="pl-s"><span class="pl-pds">'</span>+%Y-%m-%d %H:%M:%S<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
-{
-  <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[<span class="pl-smi">$now</span>]<span class="pl-pds">"</span></span>
-  <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>ADDED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>++<span class="pl-pds">'</span></span>
-    <span class="pl-k">for</span> <span class="pl-smi">id</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ADDED_IDS[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
-      <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span> %s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$id</span><span class="pl-pds">"</span></span>
-    <span class="pl-k">done</span>
-    <span class="pl-c1">echo</span>
-  <span class="pl-k">fi</span>
-  <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>UPDATED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>**<span class="pl-pds">'</span></span>
-    <span class="pl-k">for</span> <span class="pl-smi">id</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${UPDATED_IDS[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
-      <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span> %s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$id</span><span class="pl-pds">"</span></span>
-    <span class="pl-k">done</span>
-    <span class="pl-c1">echo</span>
-  <span class="pl-k">fi</span>
-  <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>DELETED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>--<span class="pl-pds">'</span></span>
-    <span class="pl-k">for</span> <span class="pl-smi">id</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${DELETED_IDS[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
-      <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span> %s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$id</span><span class="pl-pds">"</span></span>
-    <span class="pl-k">done</span>
-    <span class="pl-c1">echo</span>
-  <span class="pl-k">fi</span>
-} <span class="pl-k">&gt;&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$LOG_FILE</span><span class="pl-pds">"</span></span></pre></div>
+<span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>ADDED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ] <span class="pl-k">||</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>UPDATED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ] <span class="pl-k">||</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>DELETED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+  now=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>date <span class="pl-s"><span class="pl-pds">'</span>+%Y-%m-%d %H:%M:%S<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+  {
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[<span class="pl-smi">$now</span>]<span class="pl-pds">"</span></span>
+    <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>ADDED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+      <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>++<span class="pl-pds">'</span></span>
+      <span class="pl-k">for</span> <span class="pl-smi">id</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ADDED_IDS[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
+        <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span> %s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$id</span><span class="pl-pds">"</span></span>
+      <span class="pl-k">done</span>
+      <span class="pl-c1">echo</span>
+    <span class="pl-k">fi</span>
+    <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>UPDATED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+      <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>**<span class="pl-pds">'</span></span>
+      <span class="pl-k">for</span> <span class="pl-smi">id</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${UPDATED_IDS[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
+        <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span> %s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$id</span><span class="pl-pds">"</span></span>
+      <span class="pl-k">done</span>
+      <span class="pl-c1">echo</span>
+    <span class="pl-k">fi</span>
+    <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">#</span>DELETED_IDS[@]}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+      <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>--<span class="pl-pds">'</span></span>
+      <span class="pl-k">for</span> <span class="pl-smi">id</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${DELETED_IDS[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
+        <span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span> %s<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$id</span><span class="pl-pds">"</span></span>
+      <span class="pl-k">done</span>
+      <span class="pl-c1">echo</span>
+    <span class="pl-k">fi</span>
+  } <span class="pl-k">&gt;&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$LOG_FILE</span><span class="pl-pds">"</span></span>
+<span class="pl-k">fi</span></pre></div>
 <p>再使用 <code class="notranslate">crontab</code> 定时执行该脚本和开机自启：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">30 <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> /opt/frp/frpc/muafrp-sync.sh
 @reboot /opt/frp/frpc/muafrp-sync.sh -c</pre></div></div>
