@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>JSUCraft Blog</title><link>https://blog.jsumc.fun</link><description>江大MC同好会博客</description><copyright>JSUCraft Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://pic1.imgdb.cn/item/692680593203f7be0033c06d.png</url><title>avatar</title><link>https://blog.jsumc.fun</link></image><lastBuildDate>Thu, 19 Mar 2026 06:08:19 +0000</lastBuildDate><managingEditor>JSUCraft Blog</managingEditor><ttl>60</ttl><webMaster>JSUCraft Blog</webMaster><item><title>生存服Wiki</title><link>https://blog.jsumc.fun/post/18.html</link><description>测试页面&#13;
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>JSUCraft Blog</title><link>https://blog.jsumc.fun</link><description>江大MC同好会博客</description><copyright>JSUCraft Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://pic1.imgdb.cn/item/692680593203f7be0033c06d.png</url><title>avatar</title><link>https://blog.jsumc.fun</link></image><lastBuildDate>Sat, 21 Mar 2026 15:31:29 +0000</lastBuildDate><managingEditor>JSUCraft Blog</managingEditor><ttl>60</ttl><webMaster>JSUCraft Blog</webMaster><item><title>生存服Wiki</title><link>https://blog.jsumc.fun/post/18.html</link><description>测试页面&#13;
 &#13;
 _123456_&#13;
 &#13;
@@ -24,6 +24,9 @@ _123456_&#13;
 ## 一、前言
 
 江苏大学复原具有复杂性，首先是校内崎岖的地形以及不规整的建筑，朝向各异且开口复杂，楼栋间连接复杂且死角较多，对建筑师来说是不小的挑战。</description><guid isPermaLink="true">https://blog.jsumc.fun/post/15.html</guid><pubDate>Thu, 18 Sep 2025 14:32:29 +0000</pubDate></item><item><title>皮肤站升级Yggdrasil-Connect插件并部署Janus</title><link>https://blog.jsumc.fun/post/14.html</link><description>*作者：UpSGE*
+
+&gt; [!WARNING]
+&gt; 这篇文章已经过时，但仍可用作参考，部署新皮肤站请移步 [Dainsleif233/skin-docker](https://ghp.syshub.top/Dainsleif233/skin-docker)
 
 ## 前言
 
