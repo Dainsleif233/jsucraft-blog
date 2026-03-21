@@ -1,5 +1,8 @@
 *作者：UpSGE*
 
+> [!WARNING]
+> 这篇文章已经过时，但仍可用作参考，部署新皮肤站请移步 [Dainsleif233/skin-docker](https://ghp.syshub.top/Dainsleif233/skin-docker)
+
 ## 前言
 
 本文记录了在 Union 皮肤站上升级 Yggdrasil-Connect 插件并部署 Janus 的步骤。使用的机器为 Debian 11 x86_64 0.5G，因此也是在小内存机器上部署的教程。使用的皮肤站数据库为 SQLite。
