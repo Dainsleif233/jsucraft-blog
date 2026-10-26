@@ -29,12 +29,12 @@ jobs:
     permissions: write-all
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: 3.8
+          python-version: "3.11"
 
       - name: Clone source code
         run: 
@@ -62,7 +62,7 @@ jobs:
           git push || echo "nothing to push"
           
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blog-dist
           path: '/opt/Gmeek/docs'
@@ -75,13 +75,13 @@ jobs:
       contents: write
     steps:
       - name: Checkout pages branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: pages
           fetch-depth: 0
 
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: blog-dist
           path: ./dist-temp
